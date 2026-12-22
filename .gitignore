@@ -1,0 +1,4 @@
+node_modules/
+release/
+dist/
+site/downloads/*.exe

@@ -1,0 +1,38 @@
+/* Font picker search & installed fonts */
+.font-search { height: 32px; font-size: 11.5px; }
+.font-grid-scroll { max-height: 196px; overflow-y: auto; padding-right: 2px; }
+.font-empty { padding: 12px; text-align: center; font-size: 10.5px; color: var(--text-faint); border: 1px dashed var(--border); border-radius: 9px; }
+.font-installed-note { font-size: 9.5px; color: var(--text-faint); }
+.font-catalog-btn { justify-content: center; }
+
+/* Settings — Font library */
+.font-lib-overview { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 14px; border-radius: 13px; border: 1px solid var(--border); background: rgba(255, 255, 255, 0.022); }
+.font-lib-icon { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: rgba(77, 124, 255, 0.14); color: var(--violet-pale); flex: none; }
+.font-lib-overview-text { flex: 1; min-width: 180px; display: flex; flex-direction: column; gap: 3px; }
+.font-lib-overview-text h4 { font-size: 13px; font-weight: 700; }
+.font-lib-overview-text p { font-size: 10.5px; color: var(--text-faint); line-height: 1.45; }
+.font-lib-stats { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.font-lib-stat { display: flex; flex-direction: column; gap: 1px; padding: 6px 10px; border-radius: 9px; border: 1px solid var(--border); background: rgba(8, 7, 14, 0.35); min-width: 76px; }
+.font-lib-stat span { font-size: 8.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-faint); font-weight: 700; }
+.font-lib-stat strong { font-size: 12px; }
+.font-lib-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.font-lib-progress { display: flex; flex-direction: column; gap: 7px; padding: 11px 12px; border-radius: 11px; border: 1px solid rgba(77, 124, 255, 0.28); background: rgba(77, 124, 255, 0.07); }
+.font-lib-progress-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 11px; }
+.font-lib-progress-head strong { font-weight: 700; }
+.font-lib-progress-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 9.5px; color: var(--text-faint); }
+.font-lib-quick { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 7px; }
+.font-lib-quick-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--border); background: rgba(255, 255, 255, 0.022); color: var(--text-dim); text-align: left; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+.font-lib-quick-btn:hover:not(:disabled) { border-color: var(--border-strong); background: rgba(255, 255, 255, 0.045); color: var(--text); }
+.font-lib-quick-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.font-lib-quick-btn strong { font-size: 11px; font-weight: 700; }
+.font-lib-quick-btn span { font-size: 9px; color: var(--text-faint); }
+.font-lib-search-row { display: flex; align-items: center; gap: 8px; }
+.font-lib-search-row .input { flex: 1; max-width: 320px; height: 34px; }
+.font-lib-list { display: flex; flex-direction: column; gap: 5px; max-height: 360px; overflow-y: auto; padding-right: 3px; }
+.font-lib-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.055); background: rgba(255, 255, 255, 0.02); }
+.font-lib-sample { width: 58px; height: 38px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.07); background: rgba(8, 7, 14, 0.45); font-size: 19px; line-height: 1; color: var(--text); overflow: hidden; }
+.font-lib-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.font-lib-info strong { font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.font-lib-info small { font-size: 9px; color: var(--text-faint); }
+.font-lib-empty { padding: 18px 12px; text-align: center; font-size: 11px; color: var(--text-faint); border: 1px dashed var(--border); border-radius: 11px; line-height: 1.5; }
+.font-lib-cats { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }

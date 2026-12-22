@@ -1,0 +1,1033 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lia Subs — Sous-titres, clips et montage IA, 100 % local</title>
+  <meta name="description" content="Lia Subs transcrit, sous-titre, découpe et monte vos vidéos avec Whisper et Ollama, directement sur votre PC. 25 styles de sous-titres, Montage IA façon TikTok et style Reels, compte Discord." />
+  <meta name="theme-color" content="#0a0a0c" />
+  <meta property="og:title" content="Lia Subs — Des sous-titres qui claquent. Un montage qui capte." />
+  <meta property="og:description" content="Studio de sous-titres et de montage IA local pour créateurs de contenu. Téléchargez Lia Subs pour Windows." />
+  <meta property="og:image" content="assets/img/icon-512.png" />
+  <link rel="icon" type="image/png" href="assets/img/icon-64.png" />
+  <link rel="stylesheet" href="assets/css/site.css" />
+</head>
+<body>
+  <!-- Pictogrammes (sprite SVG) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+    <symbol id="i-captions" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 11h4M7 15h6M15 11h2"/></symbol>
+    <symbol id="i-scissors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
+    <symbol id="i-wand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8L19 13M17.8 6.2L19 5M3 21l9-9M12.2 6.2L11 5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></symbol>
+    <symbol id="i-offline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M5 12.9a10 10 0 0 1 3.5-2.3"/><path d="M15.5 10.6A10 10 0 0 1 19 12.9"/><path d="M2 8.8a15 15 0 0 1 4.2-2.8"/><path d="M10.7 5.1A15 15 0 0 1 22 8.8"/><circle cx="12" cy="20" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-discord" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></symbol>
+    <symbol id="i-type" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></symbol>
+    <symbol id="i-windows" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M3 5.5L10.5 4.4v7.1H3V5.5zM11.5 4.2L21 3v8.5h-9.5V4.2zM3 12.5h7.5v7.1L3 18.5v-6zM11.5 12.5H21V21l-9.5-1.3v-7.2z"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol>
+    <symbol id="i-crop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></symbol>
+  </svg>
+
+  <!-- Décor -->
+  <div class="bg-aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- En-tête -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#accueil" aria-label="Lia Subs — Accueil">
+        <img src="assets/img/icon-64.png" alt="" width="34" height="34" />
+        <span>Lia Subs</span>
+        <span class="brand-ver" data-version>1.0.0</span>
+      </a>
+      <nav class="nav" id="main-nav" aria-label="Navigation principale">
+        <a class="nav-link" href="#accueil" data-route="accueil">Accueil</a>
+        <a class="nav-link" href="#fonctionnalites" data-route="fonctionnalites">Fonctionnalités</a>
+        <a class="nav-link" href="#montage-ia" data-route="montage-ia">Montage IA</a>
+        <a class="nav-link" href="#reels" data-route="reels">Reels</a>
+        <a class="nav-link" href="#telechargement" data-route="telechargement">Téléchargement</a>
+        <a class="nav-link" href="#compte" data-route="compte">Compte</a>
+        <a class="nav-link" href="#faq" data-route="faq">FAQ</a>
+        <a class="btn btn-primary btn-sm nav-cta" href="#telechargement">
+          <svg class="ic"><use href="#i-download"/></svg> Télécharger
+        </a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm nav-cta" href="#telechargement">
+          <svg class="ic"><use href="#i-download"/></svg> Télécharger
+        </a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav">
+          <svg><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-main" id="site-main">
+
+    <!-- ================================ ACCUEIL ================================ -->
+    <section class="page" id="page-accueil" data-page="accueil">
+      <div class="container">
+        <div class="hero">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <span class="eyebrow" data-reveal><span class="dot"></span> Studio de sous-titres · IA locale</span>
+              <h1 data-reveal style="--d:60ms">
+                <span class="line">Des sous-titres</span>
+                <span class="line">qui <span class="grad-accent">claquent.</span></span>
+                <span class="line">Un montage qui <span class="grad-ember">capte.</span></span>
+              </h1>
+              <p class="hero-lead" data-reveal style="--d:120ms">
+                Lia Subs transcrit, sous-titre, découpe et monte vos vidéos en quelques minutes — avec
+                <strong>Whisper</strong> et <strong>Ollama</strong>, directement sur votre PC.
+                <strong>Zéro cloud, zéro compte obligatoire.</strong>
+              </p>
+              <div class="hero-cta" data-reveal style="--d:180ms">
+                <a class="btn btn-primary btn-lg" href="#telechargement">
+                  <svg class="ic"><use href="#i-download"/></svg> Télécharger pour Windows
+                </a>
+                <button class="btn btn-ghost btn-lg" type="button" data-open-video>
+                  <svg class="ic"><use href="#i-play"/></svg> Voir la présentation
+                </button>
+              </div>
+              <div class="hero-meta" data-reveal style="--d:230ms">
+                <span><svg class="ic"><use href="#i-windows"/></svg> Windows 10 / 11 · 64 bits</span>
+                <span><svg class="ic"><use href="#i-offline"/></svg> Fonctionne hors ligne</span>
+                <span><svg class="ic"><use href="#i-shield"/></svg> Données 100 % locales</span>
+              </div>
+              <div class="hero-stats" data-reveal style="--d:280ms">
+                <div class="hero-stat"><strong><span data-count="25">25</span></strong><span>styles de sous-titres</span></div>
+                <div class="hero-stat"><strong><span data-count="4">4</span></strong><span>styles Montage IA</span></div>
+                <div class="hero-stat"><strong><span data-count="0">0</span> <span style="font-size:15px;color:var(--text-faint);font-family:var(--font-ui);font-weight:500;letter-spacing:0">cloud</span></strong><span>tout reste sur votre PC</span></div>
+              </div>
+            </div>
+
+            <div class="hero-visual" id="hero-tilt" data-reveal="zoom" style="--d:150ms">
+              <div class="mock-window" id="hero-window">
+                <div class="mock-bar">
+                  <span class="dots"><i></i><i></i><i></i></span>
+                  <span class="mock-url"><svg><use href="#i-lock"/></svg> Lia Subs · Accueil</span>
+                </div>
+                <img src="assets/img/app-home.png" alt="Interface d'accueil de Lia Subs : importez une vidéo, Whisper transcrit, choisissez un style et exportez." width="1468" height="930" />
+                <span class="mock-spot"></span>
+              </div>
+              <div class="float-chip fc1">
+                <span class="chip-ico"><svg><use href="#i-mic"/></svg></span>
+                <span>Whisper Small <small>transcription 100 % locale</small></span>
+              </div>
+              <div class="float-chip fc2 is-green">
+                <span class="chip-ico"><svg><use href="#i-sparkles"/></svg></span>
+                <span>Mistral 7B · Ollama <small>styles &amp; montage IA locaux</small></span>
+              </div>
+              <div class="hero-phone" aria-hidden="true">
+                <span class="phone-tag">Style Reels</span>
+                <video src="assets/video/reels-demo.mp4" poster="assets/video/reels-demo-poster.jpg" muted autoplay loop playsinline preload="metadata"></video>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chiffres -->
+        <div class="stats-band section-tight">
+          <div class="stat-card" data-reveal style="--d:0ms"><strong><span data-count="25">25</span></strong><span>styles de sous-titres prêts à l'emploi</span><small>+ vos propres styles générés par IA</small></div>
+          <div class="stat-card" data-reveal style="--d:70ms"><strong><span data-count="4">4</span><em>styles</em></strong><span>Dynamiques · Reels · Classiques · Aucun</span><small>Montage IA façon TikTok &amp; Reels</small></div>
+          <div class="stat-card" data-reveal style="--d:140ms"><strong><span data-count="1080">1080</span><em>p</em></strong><span>Export MP4 H.264 / AAC</span><small>720p, 1080p ou résolution originale</small></div>
+          <div class="stat-card" data-reveal style="--d:210ms"><strong><span data-count="0">0</span><em>%</em></strong><span>envoyé dans le cloud</span><small>Whisper + Ollama tournent en local</small></div>
+        </div>
+
+        <!-- Modules -->
+        <div class="section">
+          <div class="section-head is-center" data-reveal>
+            <span class="eyebrow"><span class="dot"></span> Quatre modules, un seul studio</span>
+            <h2 class="section-title">De l'import au MP4 final, <span class="grad-accent">sans quitter Lia Subs.</span></h2>
+            <p class="section-lead">Chaque onglet fait une chose, et la fait bien. Les projets passent de l'un à l'autre en un clic.</p>
+          </div>
+          <div class="grid-2">
+            <article class="module-card" data-reveal style="--d:0ms">
+              <div class="module-shot">
+                <img src="assets/img/app-style.png" alt="Studio de sous-titres Lia Subs : aperçu vidéo, édition des mots et karaoké." loading="lazy" />
+                <span class="shot-tag is-accent">Onglet Sous-titres</span>
+              </div>
+              <div class="module-body">
+                <h3>Sous-titres qui claquent</h3>
+                <p>Whisper transcrit chaque mot avec son horodatage, puis vous choisissez un style parmi 25 — ou vous en générez un sur mesure avec l'IA locale. Ajustez le texte, les mots et le karaoké dans le studio, puis exportez.</p>
+                <div class="chips">
+                  <span class="chip is-accent">Whisper 100 % local</span>
+                  <span class="chip">25 styles</span>
+                  <span class="chip">Karaoké mot à mot</span>
+                  <span class="chip">Sous-titres IA</span>
+                </div>
+              </div>
+            </article>
+            <article class="module-card" data-reveal style="--d:80ms">
+              <div class="module-shot">
+                <img src="assets/img/app-montage.png" alt="Onglet Montage de Lia Subs : Montage IA avec sous-titres incrustés et mots-clés." loading="lazy" />
+                <span class="shot-tag is-accent">Onglet Montage</span>
+              </div>
+              <div class="module-body">
+                <h3>Montage IA façon TikTok &amp; Reels</h3>
+                <p>L'IA locale repère les phrases fortes et les mots-clés, coupe les silences, alterne les punch-in et incruste les sous-titres. Choisissez le rythme, la durée et le format — ou laissez le mode Automatique faire le tri.</p>
+                <div class="chips">
+                  <span class="chip is-accent">4 styles de sous-titres</span>
+                  <span class="chip">Punch-in automatique</span>
+                  <span class="chip">Mots-clés IA</span>
+                  <span class="chip is-ember">Style Reels</span>
+                </div>
+              </div>
+            </article>
+            <article class="module-card" data-reveal style="--d:0ms">
+              <div class="module-shot is-mock">
+                <div class="clips-mock" aria-hidden="true">
+                  <div class="clips-mock-row is-hot"><span class="thumb"></span><span class="lines"><i></i><i></i></span><span class="score">98</span></div>
+                  <div class="clips-mock-row is-hot"><span class="thumb"></span><span class="lines"><i></i><i></i></span><span class="score">91</span></div>
+                  <div class="clips-mock-row"><span class="thumb"></span><span class="lines"><i></i><i></i></span><span class="score">84</span></div>
+                  <div class="clips-mock-row"><span class="thumb"></span><span class="lines"><i></i><i></i></span><span class="score">76</span></div>
+                </div>
+                <span class="shot-tag is-ember">Onglet Clips</span>
+              </div>
+              <div class="module-body">
+                <h3>Clips : les bons moments, découpés</h3>
+                <p>Collez un lien ou choisissez une vidéo : Lia repère les passages qui valent le coup et les découpe en clips prêts à publier. Chaque clip s'envoie dans Sous-titres en un clic pour l'habiller.</p>
+                <div class="chips">
+                  <span class="chip">Découpage intelligent</span>
+                  <span class="chip">Scores d'accroche</span>
+                  <span class="chip">Vers Sous-titres en 1 clic</span>
+                </div>
+              </div>
+            </article>
+            <article class="module-card" data-reveal style="--d:80ms">
+              <div class="module-shot is-phone">
+                <video src="assets/video/reels-demo.mp4#t=0.4" poster="assets/video/reels-demo-poster.jpg" muted autoplay loop playsinline preload="metadata"></video>
+                <span class="shot-tag is-ember">Style Reels · 9:16</span>
+              </div>
+              <div class="module-body">
+                <h3>Style Reels : taillé pour le scroll</h3>
+                <p>Sous-titres blancs centrés en karaoké, mot fort qui grossit au centre, titre d'accroche en haut et badges « PARTIE 1 · 01 / 07 ». Le petit plus qui fait arrêter le pouce.</p>
+                <div class="chips">
+                  <span class="chip is-ember">Mot fort géant</span>
+                  <span class="chip">Titre d'accroche</span>
+                  <span class="chip">Badges de plan</span>
+                  <span class="chip">Format 9:16</span>
+                </div>
+                <a class="link-arrow" href="#reels">Découvrir le style Reels <svg><use href="#i-arrow"/></svg></a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Vidéo de présentation -->
+        <div class="section">
+          <div class="section-head is-center" data-reveal>
+            <span class="eyebrow"><span class="dot"></span> Vidéo de présentation</span>
+            <h2 class="section-title">Lia Subs en <span class="grad-accent">74 secondes.</span></h2>
+            <p class="section-lead">Le tour complet : sous-titres automatiques, clips, Montage IA, style Reels et compte Discord.</p>
+          </div>
+          <div class="video-shell" data-reveal="zoom">
+            <span class="video-badge"><i></i> Présentation · 1080p</span>
+            <video id="presentation-video" controls preload="metadata" poster="assets/img/video-poster.jpg" playsinline>
+              <source src="assets/video/presentation.mp4" type="video/mp4" />
+              Votre navigateur ne prend pas en charge la lecture vidéo.
+            </video>
+            <button class="video-overlay-play" id="presentation-play" type="button" aria-label="Lire la vidéo de présentation">
+              <span class="play-panel">
+                <span class="play-circle"><svg><use href="#i-play"/></svg></span>
+                <strong>Lancer la présentation</strong>
+                <small>1 min 14 · 1920 × 1080 · voix off française</small>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Comment ça marche -->
+        <div class="section">
+          <div class="section-head" data-reveal>
+            <span class="eyebrow"><span class="dot"></span> En trois étapes</span>
+            <h2 class="section-title">Simple comme <span class="grad-accent">glisser-déposer.</span></h2>
+          </div>
+          <div class="steps">
+            <div class="step-card" data-reveal style="--d:0ms">
+              <span class="step-num">1</span>
+              <h3>Importez votre vidéo</h3>
+              <p>Glissez-déposez un MP4, MOV, MKV, WebM, M4V ou AVI. Lia Subs détecte les outils déjà installés sur votre machine (Whisper, Ollama, FFmpeg) et crée le projet instantanément.</p>
+            </div>
+            <div class="step-card" data-reveal style="--d:90ms">
+              <span class="step-num">2</span>
+              <h3>L'IA locale travaille</h3>
+              <p>Whisper transcrit mot à mot en local. Ollama analyse le discours pour choisir les phrases fortes, les mots-clés, un titre d'accroche et même un style sur mesure — sans jamais envoyer vos vidéos en ligne.</p>
+            </div>
+            <div class="step-card" data-reveal style="--d:180ms">
+              <span class="step-num">3</span>
+              <h3>Habillez, montez, exportez</h3>
+              <p>Choisissez un style, ajustez les mots dans le studio, ou lancez un Montage IA complet en 9:16. Le rendu sort en MP4 H.264 / AAC prêt à publier.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bande Discord -->
+        <div class="section section-tight">
+          <div class="discord-band" data-reveal>
+            <div class="discord-band-left">
+              <span class="discord-logo"><svg><use href="#i-discord"/></svg></span>
+              <div>
+                <h3>Un compte Lia Subs, connecté à Discord</h3>
+                <p>Reliez votre compte Discord dans l'application en quelques secondes : votre profil et votre avatar s'affichent dans la barre supérieure, et le jeton reste chiffré sur votre ordinateur.</p>
+              </div>
+            </div>
+            <a class="btn btn-discord" href="#compte"><svg class="ic"><use href="#i-discord"/></svg> Découvrir le compte</a>
+          </div>
+        </div>
+
+        <!-- CTA final -->
+        <div class="section">
+          <div class="cta-final" data-reveal="zoom">
+            <span class="eyebrow"><span class="dot"></span> Prêt à publier ?</span>
+            <h2>Vos prochaines vidéos méritent <span class="grad-accent">de vrais sous-titres.</span></h2>
+            <p>Téléchargez Lia Subs pour Windows et lancez votre premier montage dans la minute. Gratuit, local, sans inscription obligatoire.</p>
+            <div class="hero-cta">
+              <a class="btn btn-primary btn-lg" href="#telechargement"><svg class="ic"><use href="#i-download"/></svg> Télécharger Lia Subs</a>
+              <a class="btn btn-ghost btn-lg" href="#fonctionnalites">Explorer les fonctionnalités</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ FONCTIONNALITÉS =========================== -->
+    <section class="page" id="page-fonctionnalites" data-page="fonctionnalites">
+      <div class="container">
+        <div class="page-hero">
+          <span class="eyebrow" data-reveal><span class="dot"></span> Fonctionnalités</span>
+          <h1 class="section-title" data-reveal style="--d:60ms">Tout ce qu'il faut pour <span class="grad-accent">publier vite, sans sacrifier le style.</span></h1>
+          <p class="section-lead" data-reveal style="--d:120ms">Un studio complet pensé pour les créateurs de contenu : sous-titres animés, découpage de clips, montage automatique ou assisté par IA locale, le tout sur votre ordinateur.</p>
+        </div>
+
+        <div class="section section-tight">
+          <div class="bento">
+            <article class="bento-card span-3" data-reveal>
+              <div class="bento-icon"><svg><use href="#i-mic"/></svg></div>
+              <h3>Sous-titres mot à mot, 100 % locaux</h3>
+              <p>La transcription tourne avec <b>faster-whisper</b> sur votre machine : chaque mot est horodaté pour un karaoké précis. Choisissez le modèle selon votre configuration (<b>large-v3</b> pour la précision maximale, <b>small</b> pour la vitesse) et la langue parlée.</p>
+              <div class="wave" aria-hidden="true">
+                <i style="--h:34%;animation-delay:-0.1s"></i><i style="--h:62%;animation-delay:-0.5s"></i><i style="--h:88%;animation-delay:-0.9s"></i><i style="--h:48%;animation-delay:-0.3s"></i><i style="--h:100%;animation-delay:-0.7s"></i><i style="--h:70%;animation-delay:-1.1s"></i><i style="--h:40%;animation-delay:-0.2s"></i><i style="--h:82%;animation-delay:-0.6s"></i><i style="--h:56%;animation-delay:-1s"></i><i style="--h:94%;animation-delay:-0.4s"></i><i style="--h:38%;animation-delay:-0.8s"></i><i style="--h:66%;animation-delay:-0.15s"></i><i style="--h:86%;animation-delay:-0.55s"></i><i style="--h:44%;animation-delay:-0.95s"></i><i style="--h:74%;animation-delay:-0.35s"></i><i style="--h:52%;animation-delay:-0.75s"></i><i style="--h:90%;animation-delay:-1.2s"></i><i style="--h:36%;animation-delay:-0.25s"></i><i style="--h:60%;animation-delay:-0.65s"></i><i style="--h:78%;animation-delay:-1.05s"></i>
+              </div>
+              <div class="chips">
+                <span class="chip is-accent">large-v3 · medium · small · base · tiny</span>
+                <span class="chip">Français &amp; langues multiples</span>
+              </div>
+            </article>
+
+            <article class="bento-card span-3" data-reveal style="--d:80ms">
+              <div class="bento-icon is-ember"><svg><use href="#i-wand"/></svg></div>
+              <h3>25 styles prêts à l'emploi + vos styles IA</h3>
+              <p>Des sous-titres classiques, dynamiques, karaoké, néon, rétro, minimalistes… Mesurez chaque police pour un rendu fidèle à l'aperçu. Envie d'un style unique ? Décrivez-le : <b>Ollama</b> génère couleurs, contours, placement et animation.</p>
+              <div class="chips">
+                <span class="chip is-ember">25 styles intégrés</span>
+                <span class="chip">Génération IA locale</span>
+                <span class="chip">30 polices embarquées</span>
+                <span class="chip">Aperçu = rendu final</span>
+              </div>
+              <div class="bento-visual">
+                <div class="mini-flow"><span class="is-accent">Votre idée</span><i>→</i><span>Mistral 7B / Qwen 2.5</span><i>→</i><span>Style ASS</span><i>→</i><span class="is-accent">Export MP4</span></div>
+              </div>
+            </article>
+
+            <article class="bento-card span-2" data-reveal>
+              <div class="bento-icon"><svg><use href="#i-scissors"/></svg></div>
+              <h3>Clips verticaux</h3>
+              <p>Lia repère les passages à fort potentiel et les découpe en clips prêts à publier. Les scores d'accroche vous aident à choisir, et chaque clip part dans Sous-titres en un clic.</p>
+              <div class="chips"><span class="chip">Scores d'accroche</span><span class="chip">Lien ou fichier</span></div>
+            </article>
+
+            <article class="bento-card span-2" data-reveal style="--d:70ms">
+              <div class="bento-icon"><svg><use href="#i-captions"/></svg></div>
+              <h3>Studio de sous-titres</h3>
+              <p>Timeline segmentée, édition des mots et du karaoké, déplacement à la souris, raccourcis clavier et prévisualisation en direct : vous gardez la main sur chaque syllabe.</p>
+              <div class="chips"><span class="chip">Karaoké</span><span class="chip">Édition fine</span><span class="chip">Raccourcis</span></div>
+            </article>
+
+            <article class="bento-card span-2" data-reveal style="--d:140ms">
+              <div class="bento-icon is-ember"><svg><use href="#i-sparkles"/></svg></div>
+              <h3>Montage IA</h3>
+              <p>Deux modes : <b>Automatique</b> (énergie, mouvement et son) ou <b>Montage IA</b> (transcription, phrases fortes, mots-clés, punch-in, sous-titres incrustés). Du brut au MP4 prêt à poster.</p>
+              <div class="chips"><span class="chip is-ember">Style Reels</span><span class="chip">Calme · Équilibré · Énergique</span></div>
+            </article>
+
+            <article class="bento-card span-3" data-reveal>
+              <div class="bento-icon is-green"><svg><use href="#i-film"/></svg></div>
+              <h3>Export MP4 prêt à publier</h3>
+              <p>Chaque rendu sort en <b>H.264 / AAC</b> dans le dossier de votre choix. Formats <b>Source, 9:16, 16:9, 1:1</b>, qualité <b>720p, 1080p ou originale</b> : TikTok, Reels, Shorts, YouTube et LinkedIn sont couverts.</p>
+              <div class="bento-visual">
+                <div class="mini-flow"><span class="is-accent">MP4 · MOV · MKV · WebM · M4V · AVI</span><i>→</i><span>Whisper</span><i>→</i><span>Style ASS</span><i>→</i><span class="is-accent">MP4 H.264 / AAC</span></div>
+              </div>
+            </article>
+
+            <article class="bento-card span-3" data-reveal style="--d:80ms">
+              <div class="bento-icon is-violet"><svg><use href="#i-user"/></svg></div>
+              <h3>Compte Lia Subs connecté à Discord</h3>
+              <p>Connectez votre compte Discord avec le flux officiel <b>OAuth2 + PKCE</b> : votre pseudo et votre avatar s'affichent dans la barre supérieure. Le jeton est chiffré sur votre ordinateur et vous pouvez vous déconnecter à tout moment.</p>
+              <div class="chips">
+                <span class="chip">OAuth2 + PKCE</span>
+                <span class="chip">Jeton chiffré</span>
+                <span class="chip">Avatar en local</span>
+                <span class="chip">Déconnexion en un clic</span>
+              </div>
+            </article>
+
+            <article class="bento-card span-3" data-reveal style="--d:140ms">
+              <div class="bento-icon is-green"><svg><use href="#i-shield"/></svg></div>
+              <h3>Vos vidéos restent chez vous</h3>
+              <p>Aucun envoi vers un serveur Lia Subs, aucune télémétrie. Projets, réglages, clips et montages vivent dans votre dossier utilisateur. Les modèles Whisper et Ollama déjà installés sont réutilisés : rien à retélécharger.</p>
+              <div class="bento-visual">
+                <div class="mini-flow"><span class="is-accent">Votre PC</span><i>·</i><span>Whisper local</span><i>·</i><span>Ollama local</span><i>·</i><span>FFmpeg</span><i>·</i><span class="is-accent">0 cloud</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-head" data-reveal>
+            <span class="eyebrow"><span class="dot"></span> Sous le capot</span>
+            <h2 class="section-title">Technique, mais <span class="grad-accent">transparent.</span></h2>
+          </div>
+          <dl class="specs-panel" data-reveal>
+            <div class="spec-row">
+              <dt><svg><use href="#i-mic"/></svg> Transcription</dt>
+              <dd><b>faster-whisper</b> en local — modèles tiny, base, small, medium et large-v3. Horodatage mot à mot, détection de la langue parlée, accélération matérielle automatique quand elle est disponible.</dd>
+            </div>
+            <div class="spec-row">
+              <dt><svg><use href="#i-sparkles"/></svg> IA locale</dt>
+              <dd><b>Ollama</b> avec Mistral 7B, Qwen 2.5 (0,5B à 3B) ou le modèle déjà installé. Utilisée pour les styles sur mesure, les mots-clés, le titre d'accroche et la sélection des phrases. Si Ollama n'est pas disponible, Lia Subs bascule sur une analyse heuristique.</dd>
+            </div>
+            <div class="spec-row">
+              <dt><svg><use href="#i-film"/></svg> Outils médias</dt>
+              <dd><b>FFmpeg</b>, <b>FFprobe</b> et <b>Python</b> réutilisés depuis l'installation existante, <b>30 polices embarquées</b> (dont Montserrat) pour que l'aperçu corresponde au rendu final.</dd>
+            </div>
+            <div class="spec-row">
+              <dt><svg><use href="#i-folder"/></svg> Vos données</dt>
+              <dd>Projets, réglages, exports et polices dans votre dossier utilisateur Lia Subs (<code>%APPDATA%\LiaSubs</code>). Aucun compte Lia Subs, aucune donnée envoyée sur Internet.</dd>
+            </div>
+            <div class="spec-row">
+              <dt><svg><use href="#i-user"/></svg> Compte Discord</dt>
+              <dd>Flux <b>OAuth2 Authorization Code + PKCE</b> sans secret, serveur local éphémère sur <code>127.0.0.1:53682</code>, jeton chiffré via le coffre du système (DPAPI) et profil stocké localement.</dd>
+            </div>
+            <div class="spec-row">
+              <dt><svg><use href="#i-sliders"/></svg> Formats</dt>
+              <dd>Entrées : MP4, MOV, MKV, WebM, M4V, AVI. Sorties : MP4 H.264 / AAC en 720p, 1080p ou résolution originale, en Source, 9:16, 16:9 ou 1:1.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="section section-tight">
+          <div class="cta-final" data-reveal="zoom">
+            <h2>Envie de voir tout ça <span class="grad-accent">en mouvement ?</span></h2>
+            <p>La vidéo de présentation vous montre le parcours complet, du glisser-déposer au MP4 final.</p>
+            <div class="hero-cta">
+              <button class="btn btn-primary btn-lg" type="button" data-open-video><svg class="ic"><use href="#i-play"/></svg> Voir la vidéo</button>
+              <a class="btn btn-ghost btn-lg" href="#telechargement">Télécharger Lia Subs</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================== MONTAGE IA ============================= -->
+    <section class="page" id="page-montage-ia" data-page="montage-ia">
+      <div class="container">
+        <div class="page-hero">
+          <span class="eyebrow" data-reveal><span class="dot"></span> Montage IA</span>
+          <h1 class="section-title" data-reveal style="--d:60ms">Le montage qui comprend <span class="grad-accent">ce que vous dites.</span></h1>
+          <p class="section-lead" data-reveal style="--d:120ms">Confiez votre rush à l'IA locale : elle coupe les silences, garde les phrases fortes, met en avant les mots-clés et incruste des sous-titres dynamiques — ou façon Reels.</p>
+        </div>
+
+        <div class="section section-tight">
+          <div class="compare-grid">
+            <article class="compare-card" data-reveal>
+              <span class="compare-tag"><svg class="ic" style="width:14px;height:14px"><use href="#i-zap"/></svg> Mode Automatique</span>
+              <h3>Le rythme avant tout</h3>
+              <p>L'analyse détecte l'énergie, les mouvements et le son pour enchaîner les meilleurs instants. Idéal pour un rush dense ou un montage rapide sans parole à analyser.</p>
+              <ul class="check-list is-muted">
+                <li><svg><use href="#i-check"/></svg> Coupes sur les pics d'énergie et de mouvement</li>
+                <li><svg><use href="#i-check"/></svg> 3 sources mélangées, rythme Calme · Équilibré · Énergique</li>
+                <li><svg><use href="#i-check"/></svg> Durée cible : 30 s par défaut, réglable</li>
+              </ul>
+            </article>
+            <article class="compare-card is-ai" data-reveal style="--d:90ms">
+              <span class="compare-tag"><svg class="ic" style="width:14px;height:14px"><use href="#i-sparkles"/></svg> Montage IA · recommandé</span>
+              <h3>Le discours d'abord</h3>
+              <p>Whisper transcrit, Ollama lit le discours : phrases d'accroche, mots-clés, titre. Le montage coupe sur les phrases, garde le fil et incruste des sous-titres qui font le job.</p>
+              <ul class="check-list">
+                <li><svg><use href="#i-check"/></svg> <b>Silences coupés</b>, jump cuts sur les phrases et punch-in alterné</li>
+                <li><svg><use href="#i-check"/></svg> <b>Mots-clés, montants et chiffres</b> mis en avant</li>
+                <li><svg><use href="#i-check"/></svg> <b>4 styles de sous-titres</b> : Dynamiques, Reels, Classiques, Aucun</li>
+                <li><svg><use href="#i-check"/></svg> <b>Titre d'accroche</b> et badges de plan (style Reels)</li>
+                <li><svg><use href="#i-check"/></svg> Résultat <b>réutilisable dans Sous-titres</b> en un clic</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-head" data-reveal>
+            <span class="eyebrow"><span class="dot"></span> Le pipeline</span>
+            <h2 class="section-title">Quatre étapes, <span class="grad-accent">zéro cloud.</span></h2>
+          </div>
+          <div class="pipeline">
+            <div class="pipe-step" data-reveal style="--d:0ms">
+              <div class="pipe-ico"><svg><use href="#i-mic"/></svg></div>
+              <small>Étape 1</small>
+              <h3>Transcription</h3>
+              <p>Whisper transcrit la parole mot à mot, avec les temps exacts, en local sur votre processeur ou votre GPU.</p>
+            </div>
+            <div class="pipe-step" data-reveal style="--d:80ms">
+              <div class="pipe-ico"><svg><use href="#i-sparkles"/></svg></div>
+              <small>Étape 2</small>
+              <h3>Lecture IA locale</h3>
+              <p>Ollama repère les phrases à garder, les mots-clés à mettre en avant et rédige un titre d'accroche percutant.</p>
+            </div>
+            <div class="pipe-step" data-reveal style="--d:160ms">
+              <div class="pipe-ico"><svg><use href="#i-scissors"/></svg></div>
+              <small>Étape 3</small>
+              <h3>Découpage &amp; rythme</h3>
+              <p>Les silences sautent, les coupes tombent sur les phrases, les punch-in alternent et le format s'adapte (Source, 9:16, 16:9, 1:1).</p>
+            </div>
+            <div class="pipe-step" data-reveal style="--d:240ms">
+              <div class="pipe-ico"><svg><use href="#i-film"/></svg></div>
+              <small>Étape 4</small>
+              <h3>Rendu MP4</h3>
+              <p>FFmpeg assemble la vidéo, incruste les sous-titres et les mots-clés, puis exporte un MP4 H.264 / AAC prêt à publier.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-head" data-reveal>
+            <span class="eyebrow"><span class="dot"></span> Sous-titres incrustés</span>
+            <h2 class="section-title">Quatre styles, <span class="grad-accent">quatre ambiances.</span></h2>
+            <p class="section-lead">Le style se choisit avant de lancer le montage. Le rendu et les options s'adaptent automatiquement au format.</p>
+          </div>
+          <div class="caption-styles">
+            <div class="caption-style" data-reveal style="--d:0ms">
+              <div class="cs-demo" aria-hidden="true"><span class="bar big accent" style="width:34%"></span><span class="bar big" style="width:72%"></span><span class="bar" style="width:56%"></span></div>
+              <h4>Dynamiques</h4>
+              <p>Sous-titres en bas, mots-clés géants qui popent, chiffres et montants mis en avant. Le style par défaut.</p>
+            </div>
+            <div class="caption-style is-featured" data-reveal style="--d:70ms">
+              <div class="cs-demo is-reels" aria-hidden="true"><span class="badge-mini">● PARTIE 1</span><span class="badge-mini r">01 / 07</span><span class="bar big" style="width:52%;margin-top:4px"></span><span class="bar big ember"></span></div>
+              <h4>Reels <span class="chip is-ember" style="font-size:9px;padding:1px 6px;vertical-align:2px">Nouveau</span></h4>
+              <p>Blancs et gras au centre, mot fort en très grand, titre d'accroche en haut et badges de plan.</p>
+            </div>
+            <div class="caption-style" data-reveal style="--d:140ms">
+              <div class="cs-demo" aria-hidden="true"><span class="bar" style="width:44%"></span><span class="bar big" style="width:62%;height:11px"></span><span class="bar" style="width:36%"></span></div>
+              <h4>Classiques</h4>
+              <p>Sous-titres centrés en bas, lecture karaoké mot à mot, sans mots-clés géants. Sobre et lisible.</p>
+            </div>
+            <div class="caption-style" data-reveal style="--d:210ms">
+              <div class="cs-demo" aria-hidden="true"><span class="bar" style="width:18%;height:3px"></span><span class="bar" style="width:18%;height:3px"></span><span class="bar" style="width:18%;height:3px"></span></div>
+              <h4>Aucun</h4>
+              <p>Le montage garde les coupes, le rythme et les punch-in, sans incruster de sous-titres.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="grid-2" style="align-items:center;gap:36px">
+            <div data-reveal="left">
+              <span class="eyebrow"><span class="dot"></span> Dans l'application</span>
+              <h2 class="section-title" style="font-size:clamp(1.7rem,3vw,2.3rem)">Tout est réglable, <span class="grad-accent">rien n'est imposé.</span></h2>
+              <p class="section-lead" style="font-size:14.5px;margin-bottom:20px">Rythme (Calme, Équilibré, Énergique), durée cible (tout le discours, ou 15, 20, 30, 45, 60, 90 s), format, audio d'origine, punch-in, analyse IA locale : chaque option est à portée de clic. Le résultat s'affiche avec son titre, ses mots-clés, ses statistiques et un aperçu vidéo — et peut être rouvert dans Sous-titres pour un dernier réglage.</p>
+              <div class="chips" style="margin-bottom:22px">
+                <span class="chip is-accent">Tout le discours</span>
+                <span class="chip">15 · 20 · 30 · 45 · 60 · 90 s</span>
+                <span class="chip">Source · 9:16 · 16:9 · 1:1</span>
+                <span class="chip">Punch-in</span>
+                <span class="chip">Audio d'origine</span>
+              </div>
+              <a class="btn btn-primary" href="#telechargement"><svg class="ic"><use href="#i-download"/></svg> Essayer Montage IA</a>
+            </div>
+            <div class="shot-frame" data-reveal="right">
+              <div class="shot-frame-bar"><i></i><i></i><i></i><span>Lia Subs · Montage IA</span></div>
+              <img src="assets/img/app-montage-result.png" alt="Résultat du Montage IA dans Lia Subs : aperçu vidéo vertical, titre, statistiques et mots-clés." loading="lazy" />
+            </div>
+          </div>
+        </div>
+
+        <div class="section section-tight">
+          <div class="discord-band" data-reveal>
+            <div class="discord-band-left">
+              <span class="discord-logo" style="background:linear-gradient(135deg,#ffcfae,#ff8a52 45%,#e2501d);box-shadow:0 16px 36px rgba(226,80,29,.35)"><svg style="width:26px;height:26px"><use href="#i-play"/></svg></span>
+              <div>
+                <h3>Encore plus fort en vertical : le style Reels</h3>
+                <p>Sous-titres centrés, mot fort géant, titre d'accroche et badges de plan : découvrez la page dédiée avec une démo générée par Lia Subs.</p>
+              </div>
+            </div>
+            <a class="btn btn-primary" href="#reels">Voir le style Reels <svg class="ic"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================= REELS ================================ -->
+    <section class="page" id="page-reels" data-page="reels">
+      <div class="container">
+        <div class="page-hero">
+          <span class="eyebrow is-ember" data-reveal><span class="dot"></span> Nouveau · Style Reels</span>
+          <h1 class="section-title" data-reveal style="--d:60ms">Le style qui fait <span class="grad-ember">arrêter le pouce.</span></h1>
+          <p class="section-lead" data-reveal style="--d:120ms">Inspiré des codes des Reels et TikToks qui tournent : des sous-titres blancs ultra lisibles, un mot fort qui saute aux yeux, une accroche en haut et des badges de progression. Le tout généré automatiquement par Lia Subs.</p>
+        </div>
+
+        <div class="section section-tight">
+          <div class="reels-grid">
+            <div class="phone-stage" data-reveal="zoom">
+              <div class="phone">
+                <div class="phone-screen">
+                  <span class="phone-island" aria-hidden="true"></span>
+                  <video id="reels-demo" src="assets/video/reels-demo.mp4" poster="assets/video/reels-demo-poster.jpg" muted autoplay loop playsinline preload="metadata" aria-label="Démo du style Reels générée par Lia Subs"></video>
+                </div>
+                <span class="phone-side" aria-hidden="true"></span>
+                <span class="phone-caption"><i></i> Démo générée par le moteur ASS de Lia Subs</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="code-list">
+                <article class="code-card" data-reveal style="--d:0ms">
+                  <span class="code-num">01</span>
+                  <div>
+                    <h3>Sous-titres blancs centrés, karaoké</h3>
+                    <p>Des paquets de <b>3 mots maximum</b> au centre de l'image, en Montserrat ExtraBold. Le mot prononcé <b>pope à 112 %</b>, les suivants restent gris clair : l'œil suit sans effort.</p>
+                  </div>
+                </article>
+                <article class="code-card" data-reveal style="--d:70ms">
+                  <span class="code-num">02</span>
+                  <div>
+                    <h3>Mot fort géant au centre</h3>
+                    <p>Chiffres, montants et <b>mots-clés choisis par l'IA locale</b> explosent en très grand au milieu de l'écran avec un pop-in à rebond, puis laissent place à la suite.</p>
+                  </div>
+                </article>
+                <article class="code-card" data-reveal style="--d:140ms">
+                  <span class="code-num">03</span>
+                  <div>
+                    <h3>Titre d'accroche en haut</h3>
+                    <p>Le <b>titre rédigé par l'IA</b> s'affiche environ 3 secondes en ouverture, équilibré sur 2 ou 3 lignes selon le format. Pas de titre IA ? Pas d'accroche imposée.</p>
+                  </div>
+                </article>
+                <article class="code-card" data-reveal style="--d:210ms">
+                  <span class="code-num">04</span>
+                  <div>
+                    <h3>Badges de plan</h3>
+                    <p><b>« ● PARTIE 1 »</b> en haut à gauche et la numérotation <b>« 01 / 07 »</b> en haut à droite suivent les découpages du montage. Un repère visuel qui rythme la vidéo.</p>
+                  </div>
+                </article>
+              </div>
+              <div class="hero-cta" style="margin-top:24px;--d:260ms" data-reveal>
+                <a class="btn btn-primary" href="#telechargement"><svg class="ic"><use href="#i-download"/></svg> Tester le style Reels</a>
+                <a class="btn btn-ghost" href="#montage-ia">Comment ça marche</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-head is-center" data-reveal>
+            <span class="eyebrow is-ember"><span class="dot"></span> Images tirées de la démo</span>
+            <h2 class="section-title">Chaque seconde est <span class="grad-ember">pensée pour le vertical.</span></h2>
+            <p class="section-lead">La démo ci-dessus n'est pas une maquette : elle est rendue par le même générateur de sous-titres que l'application, en 1080 × 1920.</p>
+          </div>
+          <div class="reel-frames">
+            <figure class="frame-card" data-reveal style="--d:0ms">
+              <img src="assets/img/reel-frame-1.jpg" alt="Démo Reels : sous-titres karaoké « garde une seule »." loading="lazy" />
+              <figcaption>Karaoké mot à mot</figcaption>
+            </figure>
+            <figure class="frame-card" data-reveal style="--d:90ms">
+              <img src="assets/img/reel-frame-2.jpg" alt="Démo Reels : badge de plan 04 / 07 et sous-titre « reste en mémoire »." loading="lazy" />
+              <figcaption>Badges de plan</figcaption>
+            </figure>
+            <figure class="frame-card" data-reveal style="--d:180ms">
+              <img src="assets/img/reel-frame-3.jpg" alt="Démo Reels : mot fort géant mis en avant au centre de l'écran." loading="lazy" />
+              <figcaption>Mot fort géant</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-head" data-reveal>
+            <span class="eyebrow"><span class="dot"></span> Mode d'emploi</span>
+            <h2 class="section-title">Quatre clics, <span class="grad-ember">un Reel prêt à poster.</span></h2>
+          </div>
+          <div class="steps">
+            <div class="step-card" data-reveal style="--d:0ms"><span class="step-num">1</span><h3>Ouvrez Montage → Montage IA</h3><p>Déposez votre vidéo, choisissez « Tout le discours » ou une durée cible, et laissez l'analyse IA locale activée.</p></div>
+            <div class="step-card" data-reveal style="--d:80ms"><span class="step-num">2</span><h3>Choisissez le format 9:16</h3><p>Sélectionnez le style de sous-titres « Reels », le rythme souhaité, puis vérifiez le format vertical.</p></div>
+            <div class="step-card" data-reveal style="--d:160ms"><span class="step-num">3</span><h3>Lancez le montage</h3><p>Lia transcrit, analyse, coupe, incruste et rend le MP4. Le titre, les mots-clés et les statistiques s'affichent dans le résultat.</p></div>
+          </div>
+        </div>
+
+        <div class="section section-tight">
+          <div class="cta-final" data-reveal="zoom">
+            <h2>Prêt à passer au <span class="grad-ember">style Reels ?</span></h2>
+            <p>Il est inclus dans Lia Subs 1.0.0, avec les trois autres styles de sous-titres du Montage IA.</p>
+            <div class="hero-cta">
+              <a class="btn btn-primary btn-lg" href="#telechargement"><svg class="ic"><use href="#i-download"/></svg> Télécharger Lia Subs</a>
+              <a class="btn btn-ghost btn-lg" href="#compte">Connecter Discord</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= TÉLÉCHARGEMENT =========================== -->
+    <section class="page" id="page-telechargement" data-page="telechargement">
+      <div class="container">
+        <div class="page-hero">
+          <span class="eyebrow is-green" data-reveal><span class="dot"></span> Téléchargement · Windows</span>
+          <h1 class="section-title" data-reveal style="--d:60ms">Lia Subs <span class="grad-accent">1.0.0</span> pour Windows.</h1>
+          <p class="section-lead" data-reveal style="--d:120ms">Choisissez l'installeur classique ou la version portable. Les deux incluent l'application complète, le style Reels et le compte Discord.</p>
+        </div>
+
+        <div class="section section-tight">
+          <div class="download-grid">
+            <article class="download-card is-primary" data-reveal>
+              <div class="dl-head">
+                <span class="dl-ico"><svg><use href="#i-windows"/></svg></span>
+                <span class="dl-pill is-accent">Recommandé</span>
+              </div>
+              <h3>Installeur Windows</h3>
+              <p>Installation classique avec raccourci sur le Bureau et dans le menu Démarrer. Lia Subs s'installe dans votre dossier utilisateur, sans droits administrateur.</p>
+              <div class="dl-meta">
+                <div class="dl-meta-row"><span>Fichier</span><code data-file-name="setup">Lia-Subs-Setup-1.0.0.exe</code></div>
+                <div class="dl-meta-row"><span>Taille</span><strong><span data-file-size="setup">144,2</span> Mo</strong></div>
+                <div class="dl-meta-row"><span>Version</span><strong><span data-version>1.0.0</span> · 64 bits</strong></div>
+                <div class="dl-meta-row"><span>SHA-256</span><code data-file-sha="setup">—</code></div>
+              </div>
+              <div class="dl-actions">
+                <a class="btn btn-primary btn-lg btn-block" href="downloads/Lia-Subs-Setup-1.0.0.exe" download data-dl="setup">
+                  <svg class="ic"><use href="#i-download"/></svg> Télécharger l'installeur
+                </a>
+              </div>
+            </article>
+
+            <article class="download-card" data-reveal style="--d:90ms">
+              <div class="dl-head">
+                <span class="dl-ico is-ember"><svg><use href="#i-package"/></svg></span>
+                <span class="dl-pill">Sans installation</span>
+              </div>
+              <h3>Version portable</h3>
+              <p>Un seul exécutable à poser où vous voulez (clé USB, dossier perso…) et à lancer directement. Pratique pour tester ou emporter Lia Subs avec vous.</p>
+              <div class="dl-meta">
+                <div class="dl-meta-row"><span>Fichier</span><code data-file-name="portable">Lia-Subs-1.0.0-portable.exe</code></div>
+                <div class="dl-meta-row"><span>Taille</span><strong><span data-file-size="portable">118,6</span> Mo</strong></div>
+                <div class="dl-meta-row"><span>Version</span><strong><span data-version>1.0.0</span> · 64 bits</strong></div>
+                <div class="dl-meta-row"><span>SHA-256</span><code data-file-sha="portable">—</code></div>
+              </div>
+              <div class="dl-actions">
+                <a class="btn btn-ghost btn-lg btn-block" href="downloads/Lia-Subs-1.0.0-portable.exe" download data-dl="portable">
+                  <svg class="ic"><use href="#i-download"/></svg> Télécharger la version portable
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <div class="note-box" style="margin-top:18px" data-reveal>
+            <svg><use href="#i-alert"/></svg>
+            <div><b>Éditeur non signé :</b> au premier lancement, Windows SmartScreen peut afficher un avertissement bleu. Cliquez sur <b>« Informations complémentaires »</b> puis <b>« Exécuter quand même »</b>. Vous pouvez vérifier l'empreinte SHA-256 ci-dessus avant de lancer le fichier avec <code>Get-FileHash .\Lia-Subs-Setup-1.0.0.exe -Algorithm SHA256</code> dans PowerShell.</div>
+          </div>
+          <div class="note-box is-accent" style="margin-top:10px" data-reveal>
+            <svg><use href="#i-shield"/></svg>
+            <div><b>Vos outils restent en place :</b> Lia Subs réutilise Whisper, Ollama, FFmpeg, FFprobe et Python déjà installés sur votre ordinateur (par exemple par une version précédente) — aucun modèle à retélécharger. Votre dossier utilisateur et vos projets ne sont pas modifiés par une mise à jour.</div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-head" data-reveal>
+            <span class="eyebrow"><span class="dot"></span> Configuration</span>
+            <h2 class="section-title">Ce qu'il faut pour <span class="grad-accent">faire tourner Lia Subs.</span></h2>
+          </div>
+          <div class="dl-req">
+            <div class="req-card" data-reveal style="--d:0ms">
+              <div class="bento-icon"><svg><use href="#i-monitor"/></svg></div>
+              <h3>Système</h3>
+              <ul>
+                <li><span>Windows</span><strong>10 / 11 · 64 bits</strong></li>
+                <li><span>Espace disque</span><strong>~1 Go + modèles IA</strong></li>
+                <li><span>Mémoire</span><strong>8 Go conseillés</strong></li>
+                <li><span>Processeur</span><strong>x64 (AVX conseillé)</strong></li>
+                <li><span>GPU</span><strong>Optionnel (accélération)</strong></li>
+              </ul>
+            </div>
+            <div class="req-card" data-reveal style="--d:80ms">
+              <div class="bento-icon is-green"><svg><use href="#i-cpu"/></svg></div>
+              <h3>Outils &amp; IA locale</h3>
+              <ul>
+                <li><span>Transcription</span><strong>faster-whisper</strong></li>
+                <li><span>Styles &amp; analyse</span><strong>Ollama (Mistral 7B…)</strong></li>
+                <li><span>Rendu</span><strong>FFmpeg / FFprobe</strong></li>
+                <li><span>Polices</span><strong>30 embarquées</strong></li>
+                <li><span>Réseau</span><strong>Requis seulement pour les modèles</strong></li>
+              </ul>
+            </div>
+            <div class="req-card" data-reveal style="--d:160ms">
+              <div class="bento-icon is-ember"><svg><use href="#i-film"/></svg></div>
+              <h3>Entrées &amp; sorties</h3>
+              <ul>
+                <li><span>Entrées</span><strong>MP4, MOV, MKV, WebM…</strong></li>
+                <li><span>Sortie</span><strong>MP4 H.264 / AAC</strong></li>
+                <li><span>Formats</span><strong>Source, 9:16, 16:9, 1:1</strong></li>
+                <li><span>Qualité</span><strong>720p, 1080p, originale</strong></li>
+                <li><span>Compte</span><strong>Discord (optionnel)</strong></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="grid-2" style="gap:32px;align-items:start">
+            <div data-reveal="left">
+              <span class="eyebrow"><span class="dot"></span> Installation</span>
+              <h2 class="section-title" style="font-size:clamp(1.7rem,3vw,2.3rem);margin-bottom:20px">Cinq étapes, <span class="grad-accent">une minute.</span></h2>
+              <div class="install-steps">
+                <div class="install-step"><span class="step-num">1</span><div><strong>Téléchargez l'installeur</strong><p>Récupérez <code>Lia-Subs-Setup-<span data-version>1.0.0</span>.exe</code> et lancez-le.</p></div></div>
+                <div class="install-step"><span class="step-num">2</span><div><strong>Confirmez l'avertissement si besoin</strong><p>Informations complémentaires → Exécuter quand même (éditeur non signé).</p></div></div>
+                <div class="install-step"><span class="step-num">3</span><div><strong>Suivez l'assistant</strong><p>L'installation se fait dans <code>%LOCALAPPDATA%\Programs\Lia Subs</code>, sans droits administrateur.</p></div></div>
+                <div class="install-step"><span class="step-num">4</span><div><strong>Lancez Lia Subs</strong><p>L'écran d'accueil vérifie Whisper, Ollama, FFmpeg et les polices : tout ce qui est déjà installé est réutilisé.</p></div></div>
+                <div class="install-step"><span class="step-num">5</span><div><strong>Importez une vidéo et c'est parti</strong><p>Sous-titres, Clips, Montage IA, style Reels : choisissez votre onglet et lancez.</p></div></div>
+              </div>
+            </div>
+            <div class="site-card" data-reveal="right">
+              <div class="site-card-head">
+                <span class="discord-logo" style="width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#8fc1ff,#6aa9f7);box-shadow:0 12px 28px rgba(106,169,247,.3)"><svg style="width:22px;height:22px"><use href="#i-shield"/></svg></span>
+                <div>
+                  <h2>Vérifier votre téléchargement</h2>
+                  <p>Empreintes SHA-256 des fichiers publiés</p>
+                </div>
+              </div>
+              <div class="dl-meta">
+                <div class="dl-meta-row"><span>Installeur</span><code data-file-sha-full="setup" style="max-width:300px">—</code></div>
+                <div class="dl-meta-row"><span>Portable</span><code data-file-sha-full="portable" style="max-width:300px">—</code></div>
+              </div>
+              <p class="acct-note"><svg><use href="#i-check"/></svg> Dans PowerShell : <code>Get-FileHash .\Lia-Subs-Setup-<span data-version>1.0.0</span>.exe -Algorithm SHA256</code>. L'empreinte affichée doit correspondre exactement à celle ci-dessus.</p>
+              <p class="acct-note"><svg><use href="#i-folder"/></svg> Projets et réglages : <code>%APPDATA%\LiaSubs</code>. Désinstallation : Paramètres Windows → Applications → Lia Subs.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================ COMPTE ================================ -->
+    <section class="page" id="page-compte" data-page="compte">
+      <div class="container">
+        <div class="page-hero">
+          <span class="eyebrow" data-reveal><span class="dot"></span> Compte Lia Subs · Discord</span>
+          <h1 class="section-title" data-reveal style="--d:60ms">Votre profil Discord, <span class="grad-accent">au cœur de Lia Subs.</span></h1>
+          <p class="section-lead" data-reveal style="--d:120ms">Connectez votre compte Discord pour afficher votre pseudo et votre avatar dans l'application. Le flux est officiel (OAuth2), le jeton reste chiffré sur votre ordinateur, et vous pouvez vous déconnecter à tout moment.</p>
+        </div>
+
+        <div class="section section-tight">
+          <div class="account-grid">
+            <div class="site-card" data-reveal="left">
+              <div class="site-card-head">
+                <span class="discord-logo"><svg><use href="#i-discord"/></svg></span>
+                <div>
+                  <h2>Se connecter avec Discord</h2>
+                  <p>Sur ce site · flux OAuth2 implicite (jeton en session)</p>
+                </div>
+              </div>
+              <div id="acct-error" class="acct-error" role="alert" hidden>
+                <svg><use href="#i-alert"/></svg><span id="acct-error-text"></span>
+              </div>
+              <div id="acct-panel" class="acct-panel"></div>
+              <p class="acct-note"><svg><use href="#i-shield"/></svg> Ce site est statique : il ne stocke aucun secret. Le jeton Discord est conservé uniquement dans l'onglet (<code>sessionStorage</code>) et supprimé à la déconnexion ou à la fermeture de l'onglet.</p>
+            </div>
+
+            <div data-reveal="right">
+              <div class="app-account-shot">
+                <img src="assets/img/app-account.png" alt="Fenêtre Compte Lia Subs dans l'application : profil Discord connecté, avatar, badge et bouton de déconnexion." loading="lazy" />
+              </div>
+              <div class="side-checks">
+                <div class="side-check">
+                  <span class="bento-icon"><svg><use href="#i-user"/></svg></span>
+                  <div><strong>Dans l'application</strong><p>Une pastille « Se connecter » s'affiche dans la barre supérieure. Une fois connecté, elle montre votre avatar et votre pseudo ; un clic ouvre la fenêtre Compte.</p></div>
+                </div>
+                <div class="side-check">
+                  <span class="bento-icon is-green"><svg><use href="#i-lock"/></svg></span>
+                  <div><strong>Flux OAuth2 + PKCE, sans secret</strong><p>L'application ouvre votre navigateur, écoute la redirection sur <code>http://127.0.0.1:53682/callback</code>, échange le code avec un vérificateur PKCE, puis télécharge votre profil et votre avatar en local.</p></div>
+                </div>
+                <div class="side-check">
+                  <span class="bento-icon is-violet"><svg><use href="#i-shield"/></svg></span>
+                  <div><strong>Jeton chiffré, données locales</strong><p>Le jeton d'accès est chiffré par le coffre du système (DPAPI) dans <code>%APPDATA%\LiaSubs\account.json</code>. La déconnexion efface le jeton et le profil ; vos projets restent intacts.</p></div>
+                </div>
+                <div class="side-check">
+                  <span class="bento-icon is-ember"><svg><use href="#i-alert"/></svg></span>
+                  <div><strong>Une seule configuration à faire</strong><p>Créez votre application Discord (gratuit, 2 minutes), ajoutez l'URL de redirection, puis collez l'« Application ID » dans l'application ou ci-contre.</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-head is-center" data-reveal>
+            <span class="eyebrow"><span class="dot"></span> Sécurité &amp; vie privée</span>
+            <h2 class="section-title">Ce que Lia Subs fait — et <span class="grad-accent">ne fait pas.</span></h2>
+          </div>
+          <div class="grid-3">
+            <div class="step-card" data-reveal style="--d:0ms">
+              <div class="bento-icon is-green"><svg><use href="#i-check"/></svg></div>
+              <h3>Ce qui est stocké</h3>
+              <p>Votre identifiant Discord, votre pseudo, votre avatar (téléchargé en data URL) et, dans l'application, votre jeton d'accès chiffré. Rien d'autre.</p>
+            </div>
+            <div class="step-card" data-reveal style="--d:80ms">
+              <div class="bento-icon"><svg><use href="#i-globe"/></svg></div>
+              <h3>Ce qui transite</h3>
+              <p>Uniquement les échanges OAuth2 entre votre navigateur, Discord et l'application (ou ce site). Aucun serveur Lia Subs n'intervient.</p>
+            </div>
+            <div class="step-card" data-reveal style="--d:160ms">
+              <div class="bento-icon is-ember"><svg><use href="#i-refresh"/></svg></div>
+              <h3>Ce que vous contrôlez</h3>
+              <p>Vous pouvez vous déconnecter à tout moment, révoquer l'accès dans Discord (Paramètres → Autorisations), ou supprimer <code>account.json</code> de votre profil.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================== FAQ ================================= -->
+    <section class="page" id="page-faq" data-page="faq">
+      <div class="container">
+        <div class="page-hero" style="text-align:center">
+          <span class="eyebrow" data-reveal style="margin-left:auto;margin-right:auto"><span class="dot"></span> FAQ</span>
+          <h1 class="section-title" data-reveal style="--d:60ms">Les questions qu'on nous pose <span class="grad-accent">le plus souvent.</span></h1>
+          <p class="section-lead" data-reveal style="--d:120ms;margin-left:auto;margin-right:auto">Et si la vôtre n'y est pas, le portail développeur Discord et la vidéo de présentation couvrent les derniers détails.</p>
+        </div>
+
+        <div class="section section-tight">
+          <div class="faq-list">
+            <div class="faq-item" data-reveal>
+              <button class="faq-q" type="button" aria-expanded="false">Lia Subs est-il gratuit ?<svg><use href="#i-plus"/></svg></button>
+              <div class="faq-a"><div><p><b>Oui.</b> Lia Subs est un logiciel pour Windows à télécharger librement. Il n'y a ni abonnement, ni compte Lia Subs obligatoire, ni limite d'exports. Vous avez besoin de vos propres outils locaux (Whisper, Ollama, FFmpeg) — ceux déjà installés sur votre machine sont réutilisés.</p></div></div>
+            </div>
+            <div class="faq-item" data-reveal>
+              <button class="faq-q" type="button" aria-expanded="false">Mes vidéos sont-elles envoyées sur Internet ?<svg><use href="#i-plus"/></svg></button>
+              <div class="faq-a"><div><p><b>Non.</b> La transcription Whisper, l'analyse Ollama et le rendu FFmpeg s'exécutent tous sur votre ordinateur. Vos vidéos, projets et réglages restent dans <code>%APPDATA%\LiaSubs</code>. Internet n'est utile que pour télécharger les modèles ou vous connecter à Discord.</p></div></div>
+            </div>
+            <div class="faq-item" data-reveal>
+              <button class="faq-q" type="button" aria-expanded="false">Quels modèles IA sont utilisés ?<svg><use href="#i-plus"/></svg></button>
+              <div class="faq-a"><div><p>Côté transcription : <b>faster-whisper</b> (tiny, base, small, medium ou large-v3 selon votre choix et votre matériel). Côté analyse et création de styles : <b>Ollama</b> avec Mistral 7B, Qwen 2.5 ou le modèle déjà installé. Sans Ollama, Lia Subs bascule sur une analyse heuristique : le montage fonctionne quand même.</p></div></div>
+            </div>
+            <div class="faq-item" data-reveal>
+              <button class="faq-q" type="button" aria-expanded="false">En quoi consiste le « style Reels » ?<svg><use href="#i-plus"/></svg></button>
+              <div class="faq-a"><div><p>C'est un quatrième style de sous-titres du Montage IA, en plus de Dynamiques, Classiques et Aucun. Il produit des sous-titres blancs gras centrés en karaoké, un <b>mot fort géant</b> au centre, un <b>titre d'accroche</b> IA en haut pendant 3 secondes et des <b>badges de plan</b> (« PARTIE 1 », « 01 / 07 »). Il est optimisé pour le format 9:16 mais s'adapte aux autres formats.</p></div></div>
+            </div>
+            <div class="faq-item" data-reveal>
+              <button class="faq-q" type="button" aria-expanded="false">Comment connecter mon compte Discord ?<svg><use href="#i-plus"/></svg></button>
+              <div class="faq-a"><div><p>Créez une application sur le <b>portail développeur Discord</b> (gratuit), ajoutez l'URL de redirection <code>http://127.0.0.1:53682/callback</code> dans OAuth2 → Redirects, copiez l'« Application ID », puis collez-le dans Lia Subs (barre supérieure → Se connecter). Cliquez ensuite sur <b>Se connecter avec Discord</b> : la connexion se termine dans votre navigateur. Pour ce site, l'URL de redirection est l'adresse de la page Compte elle-même (sans ancre) — elle est affichée dans le formulaire.</p></div></div>
+            </div>
+            <div class="faq-item" data-reveal>
+              <button class="faq-q" type="button" aria-expanded="false">Pourquoi Windows affiche-t-il un avertissement au lancement ?<svg><use href="#i-plus"/></svg></button>
+              <div class="faq-a"><div><p>L'installeur n'est pas signé par un certificat payant, donc SmartScreen le signale comme « éditeur inconnu ». Cliquez sur <b>Informations complémentaires</b> puis <b>Exécuter quand même</b>. Vous pouvez vérifier l'empreinte SHA-256 du fichier dans l'onglet Téléchargement avant de l'installer.</p></div></div>
+            </div>
+            <div class="faq-item" data-reveal>
+              <button class="faq-q" type="button" aria-expanded="false">Quelle est la différence entre l'installeur et la version portable ?<svg><use href="#i-plus"/></svg></button>
+              <div class="faq-a"><div><p>L'<b>installeur</b> installe Lia Subs dans <code>%LOCALAPPDATA%\Programs\Lia Subs</code> et crée les raccourcis. La <b>version portable</b> est un exécutable unique à lancer d'où vous voulez, sans installation. Les deux utilisent le même dossier de données <code>%APPDATA%\LiaSubs</code>, donc vos projets sont partagés.</p></div></div>
+            </div>
+            <div class="faq-item" data-reveal>
+              <button class="faq-q" type="button" aria-expanded="false">Comment désinstaller Lia Subs ?<svg><use href="#i-plus"/></svg></button>
+              <div class="faq-a"><div><p>Passez par <b>Paramètres Windows → Applications → Lia Subs → Désinstaller</b>. Vos projets et réglages dans <code>%APPDATA%\LiaSubs</code> sont conservés ; supprimez ce dossier manuellement si vous voulez repartir de zéro. Les outils partagés (Whisper, Ollama, FFmpeg) ne sont pas touchés.</p></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section section-tight">
+          <div class="cta-final" data-reveal="zoom">
+            <h2>Une dernière question ? <span class="grad-accent">Lancez la vidéo.</span></h2>
+            <p>La présentation montre l'application en action, du premier clic au MP4 final.</p>
+            <div class="hero-cta">
+              <button class="btn btn-primary btn-lg" type="button" data-open-video><svg class="ic"><use href="#i-play"/></svg> Voir la présentation</button>
+              <a class="btn btn-ghost btn-lg" href="#telechargement">Télécharger Lia Subs</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pied de page -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#accueil">
+            <img src="assets/img/icon-64.png" alt="" width="34" height="34" />
+            <span>Lia Subs</span>
+            <span class="brand-ver" data-version>1.0.0</span>
+          </a>
+          <p>Studio de sous-titres et de montage IA local pour créateurs de contenu. Whisper + Ollama, sur votre PC, sans cloud.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Produit</h4>
+          <a href="#fonctionnalites">Fonctionnalités</a>
+          <a href="#montage-ia">Montage IA</a>
+          <a href="#reels">Style Reels</a>
+          <a href="#telechargement">Téléchargement</a>
+        </div>
+        <div class="footer-col">
+          <h4>Ressources</h4>
+          <a href="#faq">FAQ</a>
+          <a href="#accueil">Vidéo de présentation</a>
+          <a href="#compte">Compte Discord</a>
+          <a href="#telechargement">Empreintes SHA-256</a>
+        </div>
+        <div class="footer-col is-last">
+          <h4>Légal</h4>
+          <a href="#faq">Vie privée &amp; données</a>
+          <a href="#faq">Avertissement SmartScreen</a>
+          <a href="#faq">Désinstallation</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Lia Subs <span class="dot-sep">·</span> Version <span data-version>1.0.0</span></span>
+        <span>Fait pour les créateurs <span class="dot-sep">·</span> 0 % cloud, 100 % local</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fenêtre vidéo -->
+  <dialog class="video-dialog" id="video-dialog" aria-label="Vidéo de présentation Lia Subs">
+    <div class="video-dialog-head">
+      <strong>Lia Subs — Présentation</strong>
+      <button class="video-dialog-close" id="video-dialog-close" type="button" aria-label="Fermer la vidéo"><svg><use href="#i-x"/></svg></button>
+    </div>
+    <video id="dialog-video" controls preload="none" poster="assets/img/video-poster.jpg" playsinline>
+      <source src="assets/video/presentation.mp4" type="video/mp4" />
+    </video>
+  </dialog>
+
+  <div class="toast-root" id="toast-root" aria-live="polite"></div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

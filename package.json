@@ -1,0 +1,94 @@
+{
+  "name": "lia-subs",
+  "productName": "Lia Subs",
+  "version": "1.0.0",
+  "description": "Lia Subs — Studio manuel de sous-titres augmenté par l'IA locale",
+  "main": "dist/main/main.cjs",
+  "author": {
+    "name": "Lia Subs"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "start": "electron .",
+    "typecheck": "tsc --noEmit",
+    "icons": "node scripts/icons.mjs",
+    "dist:dir": "npm run build && electron-builder --win dir",
+    "dist:exe": "npm run build && electron-builder --win nsis portable",
+    "dist:all": "npm run build && electron-builder --win nsis portable dir"
+  },
+  "build": {
+    "appId": "com.liasubs.studio",
+    "productName": "Lia Subs",
+    "asar": true,
+    "directories": {
+      "output": "release",
+      "buildResources": "resources/icons"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/python",
+        "to": "python",
+        "filter": ["**/*"]
+      },
+      {
+        "from": "resources/fonts",
+        "to": "fonts",
+        "filter": ["**/*"]
+      },
+      {
+        "from": "resources/icons",
+        "to": "icons",
+        "filter": ["**/*"]
+      },
+      {
+        "from": "resources/models",
+        "to": "models",
+        "filter": ["**/*"]
+      }
+    ],
+    "win": {
+      "icon": "resources/icons/icon.ico",
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Lia Subs",
+      "artifactName": "Lia-Subs-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Lia-Subs-${version}-portable.${ext}"
+    }
+  },
+  "dependencies": {
+    "lucide-react": "^0.544.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.3.0",
+    "@types/react": "^19.1.12",
+    "@types/react-dom": "^19.1.9",
+    "@vitejs/plugin-react": "^5.0.2",
+    "electron": "45.7.0",
+    "electron-builder": "^26.0.12",
+    "esbuild": "^0.28.2",
+    "png-to-ico": "^3.0.2",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.2",
+    "vite": "^8.4.3"
+  }
+}
