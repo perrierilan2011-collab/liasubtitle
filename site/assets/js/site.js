@@ -430,6 +430,7 @@
       authorizeUrl: (custom && custom.authorizeUrl) || DISCORD.authorizeUrl,
       apiBase: String((custom && custom.apiBase) || DISCORD.apiBase).replace(/\/+$/, ''),
       cdnBase: String((custom && custom.cdnBase) || DISCORD.cdnBase).replace(/\/+$/, ''),
+      redirectUri: custom && custom.redirectUri ? String(custom.redirectUri) : '',
     };
   }
   function configuredClientId() {
@@ -444,6 +445,8 @@
     return configuredClientId() || localClientId();
   }
   function redirectUri() {
+    const custom = endpoints().redirectUri;
+    if (custom) return custom;
     if (CFG.redirectUri) return String(CFG.redirectUri);
     if (location.protocol === 'http:' || location.protocol === 'https:') return `${location.origin}${location.pathname}${location.search}`;
     return location.href.split('#')[0];
@@ -728,7 +731,7 @@
         <span class="hint">17 à 20 chiffres — visible dans General Information de votre application Discord.</span>
       </div>
       ${acct.editing && clientId ? `<button class="btn btn-ghost btn-sm" type="button" data-acct-action="cancel-edit" style="align-self:flex-start">Annuler la modification</button>` : ''}
-      <p class="acct-note">${icon('i-shield')} Ce site ne peut pas garder de secret : il utilise le flux implicite, sans clé secrète. Dans l'application de bureau, Lia Subs utilise le flux encore plus sûr « code + PKCE » avec un serveur local éphémère.</p>`;
+      <p class="acct-note">${icon('i-shield')} Ce site ne peut pas garder de secret : il utilise le flux implicite, sans clé secrète. Dans l'application de bureau, Lia Subs utilise le flux encore plus sûr « code + PKCE » avec le même callback <code>/callback</code>, relayé vers son serveur local éphémère.</p>`;
     syncClientSaveButton();
   }
 
@@ -816,13 +819,30 @@
     if (action === 'connect') {
       const clientId = effectiveClientId();
       if (!clientId) { setError('Renseignez d’abord l’identifiant de votre application Discord.'); return; }
+      const redirect = redirectUri();
+      try {
+        const target = new URL(redirect);
+        const here = location.origin;
+        if ((location.protocol === 'http:' || location.protocol === 'https:') && (target.protocol === 'http:' || target.protocol === 'https:') && target.origin !== here) {
+          // Le state OAuth est stocké en sessionStorage : si le callback vit sur
+          // une autre origine (Vercel) que la page courante (GitHub Pages), on
+          // démarre le flux directement sur l'origine du callback.
+          const basePath = target.pathname.replace(/callback(?:\.html)?\/?$/, '') || '/';
+          const handoff = new URL(basePath.endsWith('/') ? basePath : `${basePath}/`, target.origin);
+          handoff.searchParams.set('oauth', 'start');
+          if (!configuredClientId()) handoff.searchParams.set('client_id', clientId);
+          handoff.hash = 'compte';
+          location.href = handoff.toString();
+          return;
+        }
+      } catch { /* URL de redirection personnalisée : flux local */ }
       const state = randomState();
       storageSet(sessionStorage, SS_STATE, state);
       const { authorizeUrl } = endpoints();
       const params = new URLSearchParams({
         client_id: clientId,
         response_type: 'token',
-        redirect_uri: redirectUri(),
+        redirect_uri: redirect,
         scope: 'identify',
         state,
         prompt: 'consent',
@@ -863,15 +883,27 @@
   $$('.page video[autoplay]').forEach((v) => { v.dataset.autoplay = '1'; });
 
   const hadOAuthFragment = captureOAuthFragment();
+  const bootParams = new URLSearchParams(location.search);
+  const autoStartOAuth = bootParams.get('oauth') === 'start';
+  const carriedClient = (bootParams.get('client_id') || '').trim();
+  if (autoStartOAuth && !configuredClientId() && /^\d{15,25}$/.test(carriedClient)) {
+    storageSet(localStorage, LS_CLIENT, carriedClient);
+  }
   const initialRoute = hadOAuthFragment ? 'compte' : routeFromHash();
-  if (!location.hash || hadOAuthFragment) {
-    // Normalise l'URL (évite les fragments OAuth résiduels)
-    try { history.replaceState(null, '', `${location.pathname}${location.search}#${initialRoute}`); } catch { /* ignoré */ }
+  if (!location.hash || hadOAuthFragment || autoStartOAuth) {
+    // Normalise l'URL (évite les fragments OAuth résiduels et les paramètres de raccordement)
+    try { history.replaceState(null, '', `${location.pathname}#${initialRoute}`); } catch { /* ignoré */ }
   }
   loadSession();
   renderAccountError();
   if (initialRoute === 'compte') renderAccount();
   navigate(initialRoute);
+  if (autoStartOAuth) {
+    // Connexion lancée depuis une autre origine (ex. GitHub Pages) : le state
+    // est créé ici, sur l'origine du callback, pour pouvoir être vérifié au retour.
+    navigate('compte');
+    window.setTimeout(() => { void handleAccountAction('connect'); }, 80);
+  }
 
   // API minimale pour les tests automatisés
   window.__liasubsSite = {

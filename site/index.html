@@ -433,7 +433,7 @@
             </div>
             <div class="spec-row">
               <dt><svg><use href="#i-user"/></svg> Compte Discord</dt>
-              <dd>Flux <b>OAuth2 Authorization Code + PKCE</b> sans secret, serveur local éphémère sur <code>127.0.0.1:53682</code>, jeton chiffré via le coffre du système (DPAPI) et profil stocké localement.</dd>
+              <dd>Flux <b>OAuth2 Authorization Code + PKCE</b> sans secret, redirection Discord <code>https://liasubtitle.vercel.app/callback</code> relayée vers le serveur local éphémère <code>127.0.0.1:53682</code>, jeton chiffré via le coffre du système (DPAPI) et profil stocké localement.</dd>
             </div>
             <div class="spec-row">
               <dt><svg><use href="#i-sliders"/></svg> Formats</dt>
@@ -873,7 +873,7 @@
                 </div>
                 <div class="side-check">
                   <span class="bento-icon is-green"><svg><use href="#i-lock"/></svg></span>
-                  <div><strong>Flux OAuth2 + PKCE, sans secret</strong><p>L'application ouvre votre navigateur, écoute la redirection sur <code>http://127.0.0.1:53682/callback</code>, échange le code avec un vérificateur PKCE, puis télécharge votre profil et votre avatar en local.</p></div>
+                  <div><strong>Flux OAuth2 + PKCE, sans secret</strong><p>L'application ouvre votre navigateur, Discord redirige vers <code>https://liasubtitle.vercel.app/callback</code> qui relaie le code au serveur local <code>127.0.0.1:53682</code>, puis Lia Subs échange le code avec son vérificateur PKCE et télécharge votre profil et votre avatar en local.</p></div>
                 </div>
                 <div class="side-check">
                   <span class="bento-icon is-violet"><svg><use href="#i-shield"/></svg></span>
@@ -881,7 +881,7 @@
                 </div>
                 <div class="side-check">
                   <span class="bento-icon is-ember"><svg><use href="#i-alert"/></svg></span>
-                  <div><strong>Une seule configuration à faire</strong><p>Créez votre application Discord (gratuit, 2 minutes), ajoutez l'URL de redirection, puis collez l'« Application ID » dans l'application ou ci-contre.</p></div>
+                  <div><strong>Une seule configuration à faire</strong><p>Créez votre application Discord (gratuit, 2 minutes), ajoutez l'URL de redirection <code>https://liasubtitle.vercel.app/callback</code>, puis collez l'« Application ID » dans l'application ou ci-contre.</p></div>
                 </div>
               </div>
             </div>
@@ -943,7 +943,7 @@
             </div>
             <div class="faq-item" data-reveal>
               <button class="faq-q" type="button" aria-expanded="false">Comment connecter mon compte Discord ?<svg><use href="#i-plus"/></svg></button>
-              <div class="faq-a"><div><p>Créez une application sur le <b>portail développeur Discord</b> (gratuit), ajoutez l'URL de redirection <code>http://127.0.0.1:53682/callback</code> dans OAuth2 → Redirects, copiez l'« Application ID », puis collez-le dans Lia Subs (barre supérieure → Se connecter). Cliquez ensuite sur <b>Se connecter avec Discord</b> : la connexion se termine dans votre navigateur. Pour ce site, l'URL de redirection est l'adresse de la page Compte elle-même (sans ancre) — elle est affichée dans le formulaire.</p></div></div>
+              <div class="faq-a"><div><p>Créez une application sur le <b>portail développeur Discord</b> (gratuit), ajoutez l'URL de redirection <code>https://liasubtitle.vercel.app/callback</code> dans OAuth2 → Redirects, copiez l'« Application ID », puis collez-le dans Lia Subs (barre supérieure → Se connecter). Cliquez ensuite sur <b>Se connecter avec Discord</b> : Discord redirige vers le callback Lia Subs, qui transmet la réponse à l'application de bureau (serveur local <code>127.0.0.1:53682</code>) ou à l'onglet Compte du site. La même URL de redirection sert donc au site et à l'application.</p></div></div>
             </div>
             <div class="faq-item" data-reveal>
               <button class="faq-q" type="button" aria-expanded="false">Pourquoi Windows affiche-t-il un avertissement au lancement ?<svg><use href="#i-plus"/></svg></button>

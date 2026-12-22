@@ -3,5 +3,9 @@
   "framework": null,
   "installCommand": "",
   "buildCommand": "",
-  "outputDirectory": "site"
+  "outputDirectory": "site",
+  "rewrites": [
+    { "source": "/callback", "destination": "/callback.html" },
+    { "source": "/callback/", "destination": "/callback.html" }
+  ]
 }

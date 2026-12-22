@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0a0a0c" />
+  <title>Connexion Discord — Lia Subs</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      background:
+        radial-gradient(1200px 520px at 12% -10%, rgba(143, 193, 255, .12), transparent 60%),
+        radial-gradient(900px 520px at 100% 110%, rgba(255, 138, 82, .12), transparent 60%),
+        #0a0a0c;
+      color: #f4f4f5;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+    .card {
+      width: min(480px, 100%);
+      padding: 38px 32px 30px;
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, .1);
+      background: linear-gradient(160deg, #17191d, #0f1013);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .55);
+      text-align: center;
+    }
+    .mark {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 18px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #8fc1ff;
+      color: #0b0c0e;
+      box-shadow: 0 12px 34px rgba(143, 193, 255, .35);
+    }
+    .mark svg { width: 32px; height: 32px; display: block; }
+    .mark.is-error { background: #ef7a72; box-shadow: 0 12px 34px rgba(239, 122, 114, .35); }
+    .brand {
+      font-size: 12px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: #8fc1ff;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 10px; font-size: 24px; letter-spacing: -.02em; }
+    p { margin: 0; color: #a3a8b1; font-size: 14px; line-height: 1.6; }
+    .spinner {
+      width: 20px;
+      height: 20px;
+      margin: 20px auto 0;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, .16);
+      border-top-color: #8fc1ff;
+      animation: spin .8s linear infinite;
+    }
+    .actions { margin-top: 22px; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 20px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, .14);
+      background: #8fc1ff;
+      color: #0b0c0e;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+    }
+    .btn.is-ghost { background: transparent; color: #e4e6eb; }
+    .foot { margin-top: 22px; font-size: 12px; color: #6d727b; line-height: 1.55; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+  </style>
+</head>
+<body>
+  <main class="card" id="callback-card">
+    <div class="mark" id="callback-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+    </div>
+    <div class="brand">Lia Subs · Connexion Discord</div>
+    <h1 id="callback-title">Connexion en cours…</h1>
+    <p id="callback-message">Traitement de la réponse de Discord…</p>
+    <div class="spinner" id="callback-spinner" aria-hidden="true"></div>
+    <div class="actions" id="callback-actions" hidden>
+      <a class="btn" id="callback-primary" href="#">Ouvrir Lia Subs</a>
+      <a class="btn is-ghost" id="callback-home" href="./#compte">Retour à Lia Subs</a>
+    </div>
+    <div class="foot" id="callback-foot">Lia Subs · compte Discord</div>
+  </main>
+  <script>
+    (() => {
+      'use strict';
+
+      // Le callback public de l'application de bureau est toujours relayé vers
+      // le serveur local éphémère de Lia Subs (127.0.0.1:53682).
+      var RELAY_URL = 'http://127.0.0.1:53682/callback';
+      var query = new URLSearchParams(location.search || '');
+      var hash = location.hash || '';
+      var fragment = new URLSearchParams(hash.replace(/^#/, ''));
+      var base = location.pathname.replace(/callback(?:\.html)?\/?$/, '');
+      if (!base) base = '/';
+      // Conserve un éventuel sous-dossier (GitHub Pages : /liasubtitle/).
+      if (!base.endsWith('/')) base += '/';
+      var homeUrl = base + '#compte';
+
+      var card = document.getElementById('callback-card');
+      var mark = document.getElementById('callback-mark');
+      var title = document.getElementById('callback-title');
+      var message = document.getElementById('callback-message');
+      var spinner = document.getElementById('callback-spinner');
+      var actions = document.getElementById('callback-actions');
+      var primary = document.getElementById('callback-primary');
+      var home = document.getElementById('callback-home');
+      var foot = document.getElementById('callback-foot');
+
+      var mode = 'none';
+      var relayTarget = null;
+
+      function setHome(url) {
+        if (home) home.setAttribute('href', url);
+      }
+
+      function showError(heading, text) {
+        if (card) card.dataset.state = 'error';
+        if (mark) mark.classList.add('is-error');
+        if (title) title.textContent = heading;
+        if (message) message.textContent = text;
+        if (spinner) spinner.hidden = true;
+        if (actions) actions.hidden = false;
+        if (primary) primary.hidden = true;
+        if (foot) foot.textContent = 'Vous pouvez fermer cet onglet puis réessayer depuis Lia Subs.';
+      }
+
+      // 1) Retour du flux implicite du site (jeton dans le fragment #).
+      //    On le transmet intact à la page d'accueil de la même origine, qui
+      //    vérifie le state (sessionStorage) et affiche le profil.
+      if (!query.get('code') && /(?:^|[#&])(access_token|error)=/.test(hash)) {
+        mode = 'site';
+        var target = base + hash;
+        window.__liasubsCallback = { mode: mode, target: target };
+        location.replace(target);
+        return;
+      }
+
+      // 2) Retour du flux Authorization Code + PKCE de l'application de bureau.
+      //    Seuls les paramètres OAuth connus sont relayés vers le serveur local.
+      var code = query.get('code');
+      var oauthError = query.get('error');
+      if (code || oauthError) {
+        mode = 'app';
+        var relay = new URL(RELAY_URL);
+        ['code', 'state', 'error', 'error_description', 'error_uri'].forEach(function (key) {
+          var value = query.get(key);
+          if (value !== null && value !== '') relay.searchParams.set(key, value);
+        });
+        relayTarget = relay.toString();
+        window.__liasubsCallback = { mode: mode, target: relayTarget };
+        if (title) title.textContent = 'Connexion à Lia Subs…';
+        if (message) {
+          message.textContent = 'Autorisation reçue. Retour vers l’application Lia Subs sur cet ordinateur…';
+        }
+        if (foot) foot.textContent = 'L’application Lia Subs doit être ouverte sur cet ordinateur.';
+        setHome(homeUrl);
+        if (primary) {
+          primary.href = relayTarget;
+          primary.textContent = 'Ouvrir Lia Subs';
+          primary.hidden = false;
+        }
+        if (actions) actions.hidden = false;
+        // La redirection est immédiate ; le bouton reste un repli si le
+        // navigateur demande une confirmation avant d'ouvrir le serveur local.
+        window.setTimeout(function () { location.replace(relayTarget); }, 120);
+        return;
+      }
+
+      // 3) Aucun paramètre OAuth exploitable (page ouverte directement).
+      window.__liasubsCallback = { mode: mode, target: null };
+      setHome(homeUrl);
+      showError('Lien incomplet', 'Cette page reçoit la réponse de Discord. Ouvrez Lia Subs ou l’onglet Compte du site pour lancer une connexion.');
+      if (primary) primary.hidden = true;
+      var back = document.getElementById('callback-home');
+      if (back) back.classList.add('btn');
+    })();
+  </script>
+</body>
+</html>

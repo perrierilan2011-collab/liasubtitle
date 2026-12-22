@@ -11,15 +11,18 @@ import { getPaths } from './paths';
 /* Compte Lia Subs connecté à Discord (OAuth2 Authorization Code + PKCE)      */
 /* -------------------------------------------------------------------------- */
 /*
- * Tout reste local : le navigateur système est ouvert sur la page d'autorisation
- * Discord, puis Discord redirige vers un petit serveur HTTP éphémère sur
- * 127.0.0.1 (port fixe à déclarer dans l'application Discord). Le jeton
- * d'accès est chiffré au repos (DPAPI via safeStorage quand disponible) et le
- * profil (pseudo, avatar téléchargé en data URL) est conservé dans
- * userData/account.json. Aucune donnée ne transite par un serveur tiers.
+ * Le navigateur système est ouvert sur la page d'autorisation Discord. Discord
+ * redirige ensuite vers la page de callback publique
+ * https://liasubtitle.vercel.app/callback (à déclarer dans l'application
+ * Discord), qui relaie immédiatement le code et le state vers un petit serveur
+ * HTTP éphémère sur 127.0.0.1:53682. Le jeton d'accès est chiffré au repos
+ * (DPAPI via safeStorage quand disponible) et le profil (pseudo, avatar
+ * téléchargé en data URL) est conservé dans userData/account.json. Aucune
+ * donnée ne transite par un serveur tiers en dehors de cette redirection.
  */
 
 const DEFAULT_REDIRECT_PORT = 53682;
+const DEFAULT_REDIRECT_URI = 'https://liasubtitle.vercel.app/callback';
 const LOGIN_TIMEOUT_MS = 300_000;
 const SCOPES = 'identify email';
 
@@ -56,7 +59,11 @@ function redirectPort(): number {
 }
 
 function redirectUri(): string {
-  return `http://127.0.0.1:${redirectPort()}/callback`;
+  // Adresse déclarée dans Discord → OAuth2 → Redirects. La page /callback de
+  // Vercel relaie le code vers le serveur local (http://127.0.0.1:<port>/callback).
+  // LIASUBS_DISCORD_REDIRECT_URI permet aux tests et aux auto-hébergements de
+  // pointer directement vers un autre callback.
+  return env('LIASUBS_DISCORD_REDIRECT_URI') || DEFAULT_REDIRECT_URI;
 }
 
 function authorizeUrl(): string {

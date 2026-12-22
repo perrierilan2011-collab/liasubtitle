@@ -2,8 +2,10 @@
  * Modifiez ce fichier pour brancher votre application Discord et publier une nouvelle version.
  *  - discordClientId : « Application ID » de votre application Discord (portail développeur).
  *    Laissez vide pour afficher le guide de configuration dans l'onglet Compte.
- *  - redirectUri : facultatif. Par défaut, le site utilise son propre URL sans ancre (#).
+ *  - redirectUri : URL de redirection du site ET de l'application de bureau.
  *    Déclarez exactement cette URL dans Discord → OAuth2 → Redirects.
+ *    La page /callback relaie le code OAuth de l'application vers 127.0.0.1:53682
+ *    et renvoie le jeton du site vers son onglet Compte.
  *  - files : noms, tailles et empreintes SHA-256 des installeurs.
  *  - downloadBase : dossier ou URL de base des installeurs. En production, il pointe vers
  *    les assets de la release GitHub (les .exe dépassent la limite de 100 Mo par fichier de git).
@@ -11,9 +13,9 @@
 window.LIASUBS_SITE_CONFIG = {
   version: '1.0.0',
   releaseDate: '22 décembre 2026',
-  siteUrl: 'https://perrierilan2011-collab.github.io/liasubtitle/',
-  discordClientId: '',
-  redirectUri: '',
+  siteUrl: 'https://liasubtitle.vercel.app/',
+  discordClientId: '1585039329548443681',
+  redirectUri: 'https://liasubtitle.vercel.app/callback',
   downloadBase: 'https://github.com/perrierilan2011-collab/liasubtitle/releases/download/v1.0.0/',
   files: {
     setup: {

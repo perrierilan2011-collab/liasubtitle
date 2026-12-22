@@ -210,7 +210,7 @@ export function AccountModal({
     }
   };
 
-  const redirectUri = account?.config.redirectUri ?? 'http://127.0.0.1:53682/callback';
+  const redirectUri = account?.config.redirectUri ?? 'https://liasubtitle.vercel.app/callback';
   const profile = account?.profile ?? null;
   const connecting = busy === 'login' || !!account?.connecting;
   const configured = !!account?.config.configured && !editing;

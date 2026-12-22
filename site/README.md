@@ -7,6 +7,7 @@ Site statique autonome (HTML + CSS + JavaScript, sans build ni dépendance) qui 
 ```
 site/
 ├─ index.html                 # les 7 pages (SPA par ancre : #accueil, #fonctionnalites, #montage-ia, #reels, #telechargement, #compte, #faq)
+├─ callback.html              # callback OAuth2 Discord (/callback sur Vercel) : relais vers l'app de bureau et retour vers l'onglet Compte
 ├─ assets/
 │  ├─ css/site.css            # design system (même DA que l'application : charbon, bleu glacier, orange ember, Montserrat)
 │  ├─ js/config.js            # version, Client ID Discord, fichiers et empreintes SHA-256
@@ -28,7 +29,7 @@ Les deux exécutables dépassent la limite GitHub de 100 Mo par fichier : ils ne
 - https://github.com/perrierilan2011-collab/liasubtitle/releases/download/v1.0.0/Lia-Subs-Setup-1.0.0.exe
 - https://github.com/perrierilan2011-collab/liasubtitle/releases/download/v1.0.0/Lia-Subs-1.0.0-portable.exe
 
-Le site fonctionne aussi sur n'importe quel autre hébergement statique (Netlify, Vercel, nginx, OVH, etc.) : il suffit de publier le dossier `site/` tel quel. Sur **Vercel**, le fichier `vercel.json` à la racine du dépôt configure le projet pour servir directement `site/` sans installer ni builder l'application Electron (site en ligne : https://liasubtitle.vercel.app/). Pour un test local :
+Le site fonctionne aussi sur n'importe quel autre hébergement statique (Netlify, Vercel, nginx, OVH, etc.) : il suffit de publier le dossier `site/` tel quel. Sur **Vercel**, le fichier `vercel.json` à la racine du dépôt configure le projet pour servir directement `site/` sans installer ni builder l'application Electron et réécrit `/callback` vers `callback.html` (site en ligne : https://liasubtitle.vercel.app/). Pour un test local :
 
 ```powershell
 # n'importe quel serveur statique, par exemple :
@@ -39,18 +40,21 @@ python -m http.server 8080 --directory site
 
 ## Configurer le compte Discord
 
-1. Créez une application sur le [portail développeur Discord](https://discord.com/developers/applications).
-2. Dans **OAuth2 → Redirects**, ajoutez l'URL exacte de la page d'accueil du site, sans ancre (`https://perrierilan2011-collab.github.io/liasubtitle/` ou `http://127.0.0.1:9580/index.html` en local).
-3. Copiez l'**Application ID** dans `assets/js/config.js` :
+1. Créez (ou ouvrez) une application sur le [portail développeur Discord](https://discord.com/developers/applications).
+2. Dans **OAuth2 → Redirects**, ajoutez l'URL exacte **https://liasubtitle.vercel.app/callback** (sans slash final), puis enregistrez.
+3. L'**Application ID** de l'application Lia Subs est déjà renseigné dans `assets/js/config.js` (`discordClientId`) et l'URL de redirection dans `redirectUri` :
 
 ```js
-discordClientId: '123456789012345678',
-// facultatif : redirectUri: 'https://votre-domaine.tld/',
+discordClientId: '1585039329548443681',
+redirectUri: 'https://liasubtitle.vercel.app/callback',
 ```
 
-Tant que `discordClientId` est vide, l'onglet **Compte** affiche un guide pas à pas (étapes illustrées, URL de redirection à copier, validation de l'identifiant). Le visiteur peut aussi saisir lui-même un Client ID dans la page : il est conservé uniquement dans son navigateur (`localStorage`).
+La page `/callback` sert au site **et** à l'application de bureau :
 
-Le site utilise le flux **OAuth2 implicite** (`response_type=token`, scope `identify`) : aucun secret n'est stocké, le jeton reste en `sessionStorage` et disparaît à la déconnexion ou à la fermeture de l'onglet. L'application de bureau, elle, utilise le flux **code + PKCE** avec un serveur local éphémère et un jeton chiffré (DPAPI).
+- **Application de bureau** : Lia Subs utilise le flux **code + PKCE** avec `redirect_uri=https://liasubtitle.vercel.app/callback`. Après autorisation, Discord redirige le navigateur vers cette page, qui relaie immédiatement `code` et `state` vers le serveur local éphémère `http://127.0.0.1:53682/callback`. L'application échange ensuite le code (toujours avec l'URL Vercel) et chiffre le jeton via le coffre du système (DPAPI). L'écoute reste strictement sur `127.0.0.1`. Pour les tests ou un autre hébergement, `LIASUBS_DISCORD_REDIRECT_URI` et `LIASUBS_DISCORD_PORT` permettent de surcharger ces valeurs.
+- **Site** : le flux **OAuth2 implicite** (`response_type=token`, scope `identify`) renvoie le jeton dans le fragment `#access_token=…`. La page `/callback` transmet ce fragment à l'onglet Compte (`/#compte`), qui vérifie le `state` en `sessionStorage` et affiche le profil. Le jeton reste en `sessionStorage` et disparaît à la déconnexion ou à la fermeture de l'onglet. Depuis GitHub Pages, le flux est d'abord raccordé à l'origine Vercel (`/?oauth=start#compte`) pour que le `state` soit stocké et vérifié sur la même origine que le callback.
+
+Le guide pas à pas de l'onglet **Compte** reste disponible si `discordClientId` est vide ; un Client ID saisi dans la page est conservé uniquement dans le navigateur (`localStorage`). Sur GitHub Pages, `/callback` n'existe pas : c'est l'URL Vercel qui sert de `redirect_uri` partout.
 
 ## Publier une nouvelle version
 
