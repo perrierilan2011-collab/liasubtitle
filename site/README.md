@@ -28,7 +28,7 @@ Les deux exécutables dépassent la limite GitHub de 100 Mo par fichier : ils ne
 - https://github.com/perrierilan2011-collab/liasubtitle/releases/download/v1.0.0/Lia-Subs-Setup-1.0.0.exe
 - https://github.com/perrierilan2011-collab/liasubtitle/releases/download/v1.0.0/Lia-Subs-1.0.0-portable.exe
 
-Le site fonctionne aussi sur n'importe quel autre hébergement statique (Netlify, Vercel, nginx, OVH, etc.) : il suffit de publier le dossier `site/` tel quel. Pour un test local :
+Le site fonctionne aussi sur n'importe quel autre hébergement statique (Netlify, Vercel, nginx, OVH, etc.) : il suffit de publier le dossier `site/` tel quel. Sur **Vercel**, le fichier `vercel.json` à la racine du dépôt configure le projet pour servir directement `site/` sans installer ni builder l'application Electron (site en ligne : https://liasubtitle.vercel.app/). Pour un test local :
 
 ```powershell
 # n'importe quel serveur statique, par exemple :
