@@ -663,28 +663,9 @@
 
     if (state === 'ready') {
       acctPanel.innerHTML = `
-        <div class="acct-hero">
-          <span class="acct-hero-ico">${icon('i-discord')}</span>
-          <div>
-            <strong>Se connecter avec Discord</strong>
-            <p>Lia Subs utilise le flux OAuth2 officiel de Discord. Vos identifiants Discord ne transitent jamais par ce site.</p>
-          </div>
-        </div>
-        <div class="acct-ready">
-          <div class="acct-ready-head">
-            <div>
-              <strong>Application Discord configurée</strong>
-              <small>Client ID · ${escapeHtml(clientId)}${configuredClientId() && !localClientId() ? ' (configuré dans config.js)' : ''}</small>
-            </div>
-            <span class="pill-ok">${icon('i-check')} Prête</span>
-          </div>
-          <div class="acct-redirect"><span>URL de redirection à déclarer dans Discord → OAuth2 → Redirects</span>${redirectLine()}</div>
-          <div class="acct-actions">
-            <button class="btn btn-discord acct-connect-btn" type="button" data-acct-action="connect">${icon('i-discord')} Se connecter avec Discord</button>
-            <button class="btn btn-ghost btn-sm" type="button" data-acct-action="edit">Modifier l'identifiant</button>
-          </div>
-        </div>
-        <p class="acct-note">${icon('i-lock')} Connexion sécurisée : le jeton d'accès reste en mémoire de l'onglet et peut être supprimé à tout moment en vous déconnectant.</p>`;
+        <div class="acct-connect-solo">
+          <button class="btn btn-discord btn-lg btn-block acct-connect-btn" type="button" data-acct-action="connect">${icon('i-discord')} Se connecter avec Discord</button>
+        </div>`;
       return;
     }
 
